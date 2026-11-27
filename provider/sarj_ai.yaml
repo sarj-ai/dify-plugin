@@ -1,0 +1,30 @@
+identity:
+  author: sarjai
+  name: sarj_ai
+  label:
+    en_US: Sarj AI
+  description:
+    en_US: Read calls, transcripts, and analysis from your connected Sarj organization.
+  icon: icon.png
+  tags:
+    - business
+    - productivity
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Sarj API key
+    placeholder:
+      en_US: Enter your raw API key
+    help:
+      en_US: Use your own Sarj organization key with calls:read permission. Do not include Bearer.
+    url: https://platform.sarj.ai
+tools:
+  - tools/list_calls.yaml
+  - tools/get_call.yaml
+  - tools/get_call_transcript.yaml
+  - tools/get_call_analysis.yaml
+extra:
+  python:
+    source: provider/sarj_ai.py

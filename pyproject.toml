@@ -1,0 +1,17 @@
+[project]
+name = "sarj-dify-plugin"
+version = "0.1.0"
+description = "Four scoped Sarj AI call-read tools for Dify."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+filterwarnings = ["error::ResourceWarning"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

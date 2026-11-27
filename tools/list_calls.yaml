@@ -1,0 +1,125 @@
+identity:
+  name: list_calls
+  author: sarjai
+  label:
+    en_US: "List Calls"
+description:
+  human:
+    en_US: "List calls in the connected Sarj organization, newest first. Filter by scenario, status, or creation time. Use the returned call UUID for the other read tools. Obtain exact values from the user or previous results."
+  llm: "List calls in the connected Sarj organization, newest first. Filter by scenario, status, or creation time. Use the returned call UUID for the other read tools. Obtain exact values from the user or previous results."
+parameters:
+  - name: scenario_id
+    type: string
+    required: false
+    label:
+      en_US: "Scenario UUID"
+    human_description:
+      en_US: "Optional scenario UUID. Leave blank to include all permitted scenarios."
+    llm_description: "Optional scenario UUID. Leave blank to include all permitted scenarios."
+    form: llm
+  - name: status
+    type: select
+    required: false
+    label:
+      en_US: "Call Status"
+    human_description:
+      en_US: "Optional exact call status."
+    llm_description: "Optional exact call status."
+    form: llm
+    options:
+      - value: queued
+        label:
+          en_US: "queued"
+      - value: in_progress
+        label:
+          en_US: "in_progress"
+      - value: transferring
+        label:
+          en_US: "transferring"
+      - value: transferred
+        label:
+          en_US: "transferred"
+      - value: completed
+        label:
+          en_US: "completed"
+      - value: timeout
+        label:
+          en_US: "timeout"
+      - value: user_rejected
+        label:
+          en_US: "user_rejected"
+      - value: max_duration_reached
+        label:
+          en_US: "max_duration_reached"
+      - value: failed
+        label:
+          en_US: "failed"
+      - value: ringing
+        label:
+          en_US: "ringing"
+      - value: voicemail
+        label:
+          en_US: "voicemail"
+      - value: dialing
+        label:
+          en_US: "dialing"
+      - value: cancelled
+        label:
+          en_US: "cancelled"
+      - value: expired
+        label:
+          en_US: "expired"
+      - value: scheduled
+        label:
+          en_US: "scheduled"
+  - name: created_from
+    type: string
+    required: false
+    label:
+      en_US: "Created From"
+    human_description:
+      en_US: "Optional inclusive ISO 8601 datetime with timezone, for example 2026-11-01T00:00:00Z."
+    llm_description: "Optional inclusive ISO 8601 datetime with timezone, for example 2026-11-01T00:00:00Z."
+    form: llm
+  - name: created_to
+    type: string
+    required: false
+    label:
+      en_US: "Created To"
+    human_description:
+      en_US: "Optional exclusive ISO 8601 datetime with timezone; must be later than created_from."
+    llm_description: "Optional exclusive ISO 8601 datetime with timezone; must be later than created_from."
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "Page Size"
+    human_description:
+      en_US: "Integer page size from 1 to 100. Default 20."
+    llm_description: "Integer page size from 1 to 100. Default 20."
+    form: llm
+    default: 20
+    min: 1
+    max: 100
+  - name: cursor
+    type: string
+    required: false
+    label:
+      en_US: "Page Cursor"
+    human_description:
+      en_US: "Optional opaque next_cursor from a previous listCalls result. Maximum 128 characters."
+    llm_description: "Optional opaque next_cursor from a previous listCalls result. Maximum 128 characters."
+    form: llm
+  - name: organization_id
+    type: string
+    required: false
+    label:
+      en_US: "Organization UUID"
+    human_description:
+      en_US: "Normally leave blank to use the key's organization. Only an authorized Sarj super admin can select another organization UUID."
+    llm_description: "Normally leave blank to use the key's organization. Only an authorized Sarj super admin can select another organization UUID."
+    form: llm
+extra:
+  python:
+    source: tools/list_calls.py

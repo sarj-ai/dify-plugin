@@ -1,0 +1,22 @@
+identity:
+  name: get_call_analysis
+  author: sarjai
+  label:
+    en_US: "Get Call Analysis"
+description:
+  human:
+    en_US: "Read available post-call analysis and outcomes. Provide the call UUID returned by List Calls. Analysis may be missing or pending; do not fabricate unavailable values."
+  llm: "Read available post-call analysis and outcomes. Provide the call UUID returned by List Calls. Analysis may be missing or pending; do not fabricate unavailable values."
+parameters:
+  - name: call_id
+    type: string
+    required: true
+    label:
+      en_US: "Call UUID"
+    human_description:
+      en_US: "Required call UUID returned in the id field of List Calls."
+    llm_description: "Required call UUID returned in the id field of List Calls."
+    form: llm
+extra:
+  python:
+    source: tools/get_call_analysis.py

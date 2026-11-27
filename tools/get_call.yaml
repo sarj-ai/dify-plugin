@@ -1,0 +1,22 @@
+identity:
+  name: get_call
+  author: sarjai
+  label:
+    en_US: "Get Call"
+description:
+  human:
+    en_US: "Inspect a call's recorded status, duration, and outcome. Provide the call UUID returned by List Calls. Access is enforced by Sarj's calls:read and organization permissions."
+  llm: "Inspect a call's recorded status, duration, and outcome. Provide the call UUID returned by List Calls. Access is enforced by Sarj's calls:read and organization permissions."
+parameters:
+  - name: call_id
+    type: string
+    required: true
+    label:
+      en_US: "Call UUID"
+    human_description:
+      en_US: "Required call UUID returned in the id field of List Calls."
+    llm_description: "Required call UUID returned in the id field of List Calls."
+    form: llm
+extra:
+  python:
+    source: tools/get_call.py

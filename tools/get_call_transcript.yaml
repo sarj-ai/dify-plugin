@@ -1,0 +1,22 @@
+identity:
+  name: get_call_transcript
+  author: sarjai
+  label:
+    en_US: "Get Call Transcript"
+description:
+  human:
+    en_US: "Read a call's available transcript. Provide the call UUID returned by List Calls. Transcripts can contain personal or sensitive conversation data; availability depends on completion and processing."
+  llm: "Read a call's available transcript. Provide the call UUID returned by List Calls. Transcripts can contain personal or sensitive conversation data; availability depends on completion and processing."
+parameters:
+  - name: call_id
+    type: string
+    required: true
+    label:
+      en_US: "Call UUID"
+    human_description:
+      en_US: "Required call UUID returned in the id field of List Calls."
+    llm_description: "Required call UUID returned in the id field of List Calls."
+    form: llm
+extra:
+  python:
+    source: tools/get_call_transcript.py
